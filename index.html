@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #1f2937;
+      --light: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    header h1 { margin: 0; color: var(--primary); }
+
+    nav a {
+      margin-left: 20px;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 70px 5%;
+      text-align: center;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    }
+
+    .hero h2 { font-size: 40px; margin: 0 0 10px; }
+
+    .hero button, .product button {
+      border: 0;
+      border-radius: 6px;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding: 40px 5%;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-image {
+      height: 180px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background: #e5e7eb;
+      font-size: 70px;
+    }
+
+    .product h3 { margin: 10px 0 6px; }
+
+    .price {
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: var(--dark);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ShopEasy</h1>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Everything you need, one place</h2>
+      <p>Discover great products at affordable prices.</p>
+      <button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+    </section>
+
+    <section class="products" id="products">
+      <article class="product">
+        <div class="product-image">🎧</div>
+        <h3>Wireless Headphones</h3>
+        <p class="price">$49.99</p>
+        <button onclick="addToCart()">Add to Cart</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">⌚</div>
+        <h3>Smart Watch</h3>
+        <p class="price">$79.99</p>
+        <button onclick="addToCart()">Add to Cart</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">📷</div>
+        <h3>Digital Camera</h3>
+        <p class="price">$129.99</p>
+        <button onclick="addToCart()">Add to Cart</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">👟</div>
+        <h3>Running Shoes</h3>
+        <p class="price">$59.99</p>
+        <button onclick="addToCart()">Add to Cart</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ShopEasy. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById("cart-count").textContent = cartCount;
+    }
+  </script>
+</body>
+</html>
